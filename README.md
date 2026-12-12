@@ -38,6 +38,15 @@ Forecast error: one-day-ahead weight forecast is off by **11.9%** (WAPE) across
 These are the numbers the dashboard prints, produced by
 `python3 -m engine.cli build` from seed 7. Nothing is hand-entered.
 
+![Bins over capacity each morning, baseline vs Binwise](docs/figures/daily-overflow.png)
+
+![Change against the fixed calendar](docs/figures/impact-summary.png)
+
+![Fleet curve: how many trucks the district needs](docs/figures/fleet-curve.png)
+
+*Figures are plotted from `site/data/*.json` by `python3 tools/make_figures.py`
+(matplotlib), not screenshots of the console.*
+
 **Not a lucky seed.** `python3 -m engine.cli seeds` replays both policies on six
 different districts: overflow falls by **63–73%**, distance by **2.5–6.9%** and
 cost by **6.5–9.0%** in every one of them.

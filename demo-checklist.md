@@ -49,6 +49,7 @@
 - [ ] **Built with**: Python, JavaScript, HTML5 Canvas, Clarke-Wright savings, 2-opt, Forecasting
 - [ ] **Try it out 링크**: 저장소 URL + Pages URL (둘 다)
 - [ ] **이미지 갤러리**: 콘솔 전체 화면 1장, 지도+사이드 패널 1장, Impact 표 1장 (스크린샷 3장 권장)
+      스크린샷을 못 찍었으면 `docs/figures/`의 3장(넘침 추이·지표 변화·함대 곡선)만 먼저 올려도 됩니다. 캡션에 "plotted from the run"이라고 적어 주세요.
 - [ ] **Demo video URL**: YouTube 공개 링크
 - [ ] **트랙 선택**이 폼에 보이면 **Theme — Rethinking Waste** 선택
 - [ ] 규정 동의 체크 → **Submit project** (제출 후에도 마감 전까지 수정 가능)
