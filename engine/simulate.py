@@ -13,7 +13,6 @@ import datetime as _dt
 
 from .forecast import FillForecaster
 from .planners import (
-    BASELINE_SCHEDULE,
     BaselinePlanner,
     BinwisePlanner,
     Context,
