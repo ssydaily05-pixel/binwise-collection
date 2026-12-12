@@ -100,6 +100,10 @@ The console also shows the fleet-sizing curve: with the same planner, 3 trucks
 leaves 436 overflow days, 4 leaves 126, 6 leaves 59 — a number a depot manager can
 argue with.
 
+It is not one lucky seed: `python3 -m engine.cli seeds` replays six different
+generated districts and overflow falls 63–73%, distance 2.5–6.9% and cost
+6.5–9.0% in every one.
+
 The engine is 1,000 lines of dependency-free Python with 27 tests, and the
 dashboard has 15 headless checks; both run in under a second, from one seed.
 

@@ -126,6 +126,28 @@ def _write(path: str, payload) -> None:
     print(f"wrote {path} ({os.path.getsize(path) / 1024:.0f} KB)")
 
 
+def seed_sweep(seeds: list[int], days: int = 28) -> list[dict]:
+    """Run both policies on several seeds, so one lucky draw cannot carry the claim."""
+    rows = []
+    for seed in seeds:
+        scenario = build_scenario(seed=seed, days=days)
+        base = run(scenario, "baseline", record_decisions=False)["kpis"]
+        new = run(scenario, "binwise", record_decisions=False)["kpis"]
+        rows.append(
+            {
+                "seed": seed,
+                "baseline_overflow": base["overflow_bin_days"],
+                "binwise_overflow": new["overflow_bin_days"],
+                "overflow_change_pct": round(kpi.pct_change(
+                    float(base["overflow_bin_days"]), float(new["overflow_bin_days"])), 1),
+                "km_change_pct": round(kpi.pct_change(float(base["km"]), float(new["km"])), 1),
+                "cost_change_pct": round(kpi.pct_change(
+                    float(base["cost_krw"]), float(new["cost_krw"])), 1),
+            }
+        )
+    return rows
+
+
 def build_standalone(site_dir: str, out_path: str, data_dir: str | None = None) -> str:
     """Inline CSS, JS and JSON into one HTML file that works from file://.
 
@@ -188,10 +210,23 @@ def main(argv=None) -> int:
     s.add_argument("--site", default="site")
     s.add_argument("--out", default="binwise.html")
 
+    sd = sub.add_parser("seeds", help="both policies across several seeds")
+    sd.add_argument("--seeds", default="1,2,3,5,7,11")
+    sd.add_argument("--days", type=int, default=28)
+
     args = parser.parse_args(argv)
     if args.command == "build":
         result = build(args.out, seed=args.seed, days=args.days)
         report(result)
+        return 0
+    if args.command == "seeds":
+        seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
+        rows = seed_sweep(seeds, days=args.days)
+        print(f"{'seed':>6}{'baseline':>10}{'binwise':>9}{'overflow':>10}{'km':>8}{'cost':>8}")
+        for r in rows:
+            print(f"{r['seed']:>6}{r['baseline_overflow']:>10}{r['binwise_overflow']:>9}"
+                  f"{r['overflow_change_pct']:>9.1f}%{r['km_change_pct']:>7.1f}%"
+                  f"{r['cost_change_pct']:>7.1f}%")
         return 0
     if args.command == "standalone":
         build_standalone(args.site, args.out)

@@ -38,6 +38,10 @@ Forecast error: one-day-ahead weight forecast is off by **11.9%** (WAPE) across
 These are the numbers the dashboard prints, produced by
 `python3 -m engine.cli build` from seed 7. Nothing is hand-entered.
 
+**Not a lucky seed.** `python3 -m engine.cli seeds` replays both policies on six
+different districts: overflow falls by **63–73%**, distance by **2.5–6.9%** and
+cost by **6.5–9.0%** in every one of them.
+
 ---
 
 ## Why this is a waste problem and not a dashboard problem
