@@ -83,7 +83,7 @@ No dependencies, Python 3.10+, standard library only.
 python3 -m engine.cli build --out site/data     # simulate, write JSON, print the table
 python3 -m engine.cli standalone                # rebuild binwise.html (single file)
 python3 -m unittest discover -s tests -v        # 27 engine tests
-python3 tools/smoke_ui.py                       # 15 dashboard checks (needs: pip install quickjs)
+python3 tools/smoke_ui.py                       # 16 dashboard checks (needs: pip install quickjs)
 python3 -m http.server 8080                     # then open site/index.html
 ```
 
