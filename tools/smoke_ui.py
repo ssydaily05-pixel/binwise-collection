@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 
 import quickjs
@@ -153,6 +154,22 @@ def main() -> int:
     check("method tab renders assumptions", "Seed" in method)
     limits = ctx.eval("document.querySelector('#methodLimits').innerHTML")
     check("limitations listed", "Not modelled" in limits)
+
+    # The single-file build must boot from the same stubbed DOM: this catches an
+    # inlining bug (an unescaped sequence in the embedded JSON, a missing block).
+    standalone = os.path.join(ROOT, "binwise.html")
+    if os.path.exists(standalone):
+        with open(standalone, encoding="utf-8") as fh:
+            html = fh.read()
+        blocks = re.findall(r"<script>(.*?)</script>", html, re.S)
+        ctx2 = quickjs.Context()
+        ctx2.eval(PRELUDE)
+        for block in blocks:
+            ctx2.eval(block)
+        ctx2.eval("__boot();")
+        count = ctx2.eval("document.querySelector('#kpis').children.length")
+        check("single-file build boots", count == 5, str(len(blocks)) + " scripts, " +
+              str(count) + " cards")
 
     failures = [c for c in checks if not c[1]]
     for name, ok, detail in checks:

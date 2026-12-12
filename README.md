@@ -168,7 +168,7 @@ engine/            simulation, forecaster, router, planners, CLI (stdlib only)
   kpi.py           cost model and comparison helpers
   cli.py           writes site/data/*.json and binwise.html
 tests/             27 unittest cases (rng, scenario, forecast, routing, policy, export)
-tools/smoke_ui.py  15 headless checks of the dashboard's data binding
+tools/smoke_ui.py  16 headless checks of the dashboard (incl. the single-file build)
 site/              the console (vanilla JS, no framework, no build step)
 binwise.html       the console inlined into one file
 ```
@@ -181,7 +181,7 @@ Ran 27 tests in 0.4s
 OK
 
 $ python3 tools/smoke_ui.py
-all 15 dashboard checks passed
+all 16 dashboard checks passed
 ```
 
 The engine tests assert the things that would quietly break the claim:

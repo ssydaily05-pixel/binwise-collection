@@ -105,7 +105,7 @@ generated districts and overflow falls 63–73%, distance 2.5–6.9% and cost
 6.5–9.0% in every one.
 
 The engine is 1,000 lines of dependency-free Python with 27 tests, and the
-dashboard has 15 headless checks; both run in under a second, from one seed.
+dashboard has 16 headless checks; both run in under a second, from one seed.
 
 ### What we learned
 
