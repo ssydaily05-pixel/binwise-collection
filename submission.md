@@ -6,7 +6,7 @@ Devpost asks for them.
 - **Project name:** Binwise: Predictive Waste Collection
 - **Elevator pitch:** Binwise forecasts each apartment bin's fill level from collection history, then routes the smallest fleet that keeps every bin from overflowing — fewer truck-km, less litter, same crew.
 - **Track:** Theme — Rethinking Waste
-- **Try it out:** `<repo URL>` (code) · `<Pages URL>` (live console) · `binwise.html` in the repo opens offline
+- **Try it out:** https://github.com/ssydaily05-pixel/binwise-collection (code) · https://ssydaily05-pixel.github.io/binwise-collection/ (live console) · https://ssydaily05-pixel.github.io/binwise-collection/binwise.html (single file, opens offline)
 - **Built with:** Python · JavaScript · HTML5 Canvas · Clarke-Wright savings algorithm · 2-opt · time-series forecasting · GitHub Pages
 - **Demo video:** `<YouTube URL>` (2–3 min, public)
 

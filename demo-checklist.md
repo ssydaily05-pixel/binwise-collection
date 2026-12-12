@@ -3,7 +3,7 @@
 - 마감: **2026-12-21 14:00 KST** (현지 12-20 21:00 PST). 남은 기간 9일.
 - 트랙: **Theme — Rethinking Waste** (한 트랙에만 제출 가능, 마감 전까지 변경 가능)
 - 필수: **공개 코드 저장소** + **2~3분 데모 영상(YouTube 또는 Vimeo, 공개)** + 설명문. 저장소나 영상이 없으면 **실격**.
-- 우리 상태: 엔진·콘솔·테스트·README·설명문 완성. 남은 것은 **저장소 공개**와 **영상**입니다.
+- 우리 상태: 엔진·콘솔·테스트·README·설명문 완성. **공개 저장소·라이브 콘솔 공개 완료** (https://github.com/ssydaily05-pixel/binwise-collection · https://ssydaily05-pixel.github.io/binwise-collection/). 남은 것은 **데모 영상**과 Devpost 제출입니다.
 
 ## 0. 촬영 전 준비 (5분)
 

@@ -8,8 +8,11 @@ three days.
 
 Built for **Arbiter Hacks V1 — Theme Track: Rethinking Waste**.
 
-Console: open `binwise.html` (single file, no server) or `site/index.html`
-through any static server.
+Console: **https://ssydaily05-pixel.github.io/binwise-collection/** (live, GitHub Pages)
+— or open `binwise.html` (single file, no server) or `site/index.html` through any
+static server.
+
+Repository: https://github.com/ssydaily05-pixel/binwise-collection
 
 ---
 
